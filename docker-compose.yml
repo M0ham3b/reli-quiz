@@ -1,0 +1,13 @@
+services:
+  quiz:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      - quiz-data:/data
+    environment:
+      - QUIZ_DB_PATH=/data/quiz.sqlite3
+    restart: unless-stopped
+
+volumes:
+  quiz-data:

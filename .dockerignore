@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite3
+test_*.py
+smoke_test_local_demo.py
+test-fixtures/
+00-dashboard/
+01-inbox/
+02-planning/
+03-work-items/
+04-agents/
+templates/
+friction-log.md
+.git/

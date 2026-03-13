@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReligiQuiz</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Farbschema wechseln">
+      <span class="icon-sun">&#9788;</span>
+      <span class="icon-moon">&#9790;</span>
+    </button>
+
+    <!-- VIEW 1: Landing -->
+    <section class="view is-active" id="view-landing">
+      <div class="landing">
+        <div class="landing__content">
+          <p class="landing__eyebrow">ReligiQuiz</p>
+          <h1 class="landing__title">Wissen testen.<br>Lernen vertiefen.</h1>
+          <p class="landing__sub">Interaktive Quizfragen aus dem Unterricht — direkt im Browser.</p>
+          <button class="btn btn--large btn--accent" type="button" data-action="go-category">Quiz starten</button>
+        </div>
+        <div class="landing__stats">
+          <div class="stat-card">
+            <span class="stat-card__value" data-metric="books">—</span>
+            <span class="stat-card__label">Buecher</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__value" data-metric="chapters">—</span>
+            <span class="stat-card__label">Kapitel</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__value" data-metric="questions">—</span>
+            <span class="stat-card__label">Fragen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Category -->
+    <section class="view" id="view-category">
+      <div class="page-wrap">
+        <nav class="topbar">
+          <button class="topbar__back btn btn--icon" type="button" data-action="go-landing" aria-label="Zurueck">&#8592;</button>
+          <span class="topbar__brand">ReligiQuiz</span>
+        </nav>
+        <div class="page-center">
+          <h2 class="page-title">Was moechtest du machen?</h2>
+          <div class="category-grid">
+            <button class="category-card" type="button" data-action="go-select">
+              <span class="category-card__icon">&#128218;</span>
+              <span class="category-card__title">Schulbuch-Quiz</span>
+              <span class="category-card__desc">Teste dein Wissen aus dem Unterricht</span>
+            </button>
+            <div class="category-card category-card--disabled">
+              <span class="category-card__icon">&#9998;</span>
+              <span class="category-card__title">Eigene Fragen</span>
+              <span class="category-card__desc">Bald verfuegbar</span>
+              <span class="category-card__badge">Demnachst</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Book & Chapter Selection -->
+    <section class="view" id="view-select">
+      <div class="page-wrap">
+        <nav class="topbar">
+          <button class="topbar__back btn btn--icon" type="button" data-action="go-category" aria-label="Zurueck">&#8592;</button>
+          <span class="topbar__brand">ReligiQuiz</span>
+        </nav>
+        <div class="select-layout">
+          <div class="select-books" data-books-root>
+            <h2 class="page-title">Waehle ein Buch</h2>
+            <div class="books-grid" data-books-grid></div>
+          </div>
+          <div class="select-chapters" data-chapters-panel>
+            <div class="chapters-placeholder">
+              <p>Waehle links ein Buch aus, um die Kapitel zu sehen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Quiz -->
+    <section class="view" id="view-quiz">
+      <div class="page-wrap page-wrap--narrow">
+        <nav class="topbar">
+          <span class="topbar__brand">ReligiQuiz</span>
+        </nav>
+        <div class="quiz-shell" data-quiz-shell>
+          <div class="quiz-header" data-quiz-header></div>
+          <div class="question-container" data-question-container></div>
+          <div class="quiz-navigation" data-quiz-navigation></div>
+          <div class="error-message" data-error-message></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Results -->
+    <section class="view" id="view-results">
+      <div class="page-wrap page-wrap--narrow">
+        <nav class="topbar">
+          <span class="topbar__brand">ReligiQuiz</span>
+        </nav>
+        <div data-results-root></div>
+        <div class="results-actions" data-results-actions></div>
+        <div class="history-section" data-history-section>
+          <h3 class="history-heading">Letzte Ergebnisse</h3>
+          <div data-history-root></div>
+          <button class="btn btn--small btn--ghost" type="button" data-clear-history>Verlauf loeschen</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
